@@ -1,20 +1,18 @@
-# Accountable MVP Specification
-
-## Concerns to resolve
-
-- The intent specifies encryption at rest for the SQLite database and backups, with the key in the host operating system's keychain. `docs/STATUS.md` says this is a working assumption pending owner confirmation. Confirm the supported keychain and recovery behavior for Windows, macOS and Linux before implementation.
-- The app is deliberately limited to the host computer. Verify the backend binds only to loopback interfaces and that the development setup does not expose it to the local network.
-- The product is designed for a laptop or desktop in light mode. Phone layouts, dark mode, sign-in and multiple users are outside this MVP.
+# Accountable Product Specification
 
 ## Product overview
 
-Accountable is a local-first sales CRM for a solo owner selling B2B services. It replaces scattered spreadsheets, inboxes and memory with one place to manage organizations, contacts, deals, activities and follow-ups. The MVP runs on the user's computer and keeps data between restarts. Its five primary areas are Dashboard, Organizations, Contacts, Deals and Pipeline.
+A small business often tracks customers and sales across spreadsheets, inboxes and people's heads. That leaves no reliable way to see which companies it works with, who the contacts are, what is in the sales pipeline, what happened most recently, or what needs doing next.
+
+Accountable brings that work into one local-first business management system. Today, the product is a sales CRM for a solo owner selling B2B services. It runs on the owner's computer and keeps customer and sales information in one place. The product is designed to grow into a broader Business OS, including ERP, in later phases; those future capabilities are not part of the product as it stands today.
+
+The application has five primary areas: Dashboard, Organizations, Contacts, Deals and Pipeline. Pipeline management, contact and follow-up tracking, and the dashboard are core daily workflows.
 
 ## Users and scope
 
-The only MVP user is a solo business owner using the application on the computer that runs it. There are no external integrations or other systems in scope. The MVP uses US dollars and a fixed sales pipeline.
+The current product serves one solo business owner on the computer running the application. It is accessible only from that host computer. It uses US dollars and a fixed sales pipeline.
 
-Out of scope: accounts and authentication, multiple users, network access from other devices, mobile layouts, dark mode, AI features, integrations, other currencies, reports beyond the dashboard, tags, custom fields, user-defined pipeline stages, and data import or export.
+The current product does not include accounts or authentication, multiple users, access from other devices, phone layouts, dark mode, AI features, email/calendar/phone integrations, other currencies, reports beyond the dashboard, tags, custom fields, configurable pipeline stages, or data import/export.
 
 ## Information model
 
@@ -110,7 +108,7 @@ Follow Accountable's brand guidance in `community_contributions/jawahar/skills/b
 5. Activities and follow-ups appear in the correct newest-first timelines. Stage changes create timeline and recent-activity entries. Upcoming and overdue follow-ups remain on the dashboard until completed.
 6. Dashboard figures match the underlying data and update when deals or follow-ups change.
 7. Every screen follows the brand guidance. The dashboard includes the required line chart, bar chart and pipeline visualization.
-8. Before declaring the MVP complete, exercise every section and required action end to end in a real browser, inspect each screen visually, and confirm there are no browser console errors. Automated tests are necessary but do not replace this review.
+8. Before declaring the product complete, exercise every section and required action end to end in a real browser, inspect each screen visually, and confirm there are no browser console errors. Automated tests are necessary but do not replace this review.
 9. The user can back up and restore local data. Database and backup files are encrypted at rest, the key is stored in the host operating system's keychain, and recovery steps are documented.
 
 ## Resolved design decisions

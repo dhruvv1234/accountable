@@ -8,7 +8,9 @@ Make a separate pass over every change for each of these:
 
 - **Bugs and data integrity:** the code does what it is meant to, including when requests fail, the app restarts, and records are linked. Check calculations, date boundaries, pipeline ordering, and that related updates remain consistent.
 - **Security and privacy:** secrets and personal data stay private. Check that the database and backups remain encrypted, key material is handled safely, tests cannot touch user data, and the app and API remain restricted to the host computer.
-- **Matches the product:** the change follows `docs/spec.md` and `docs/plan.md`, stays within the MVP scope in `docs/intent.md`, and observes the repository's `AGENTS.md` instructions. Call out missing required behavior as well as unnecessary features or scope changes.
+- **Matches the product:** the change follows `docs/spec.md` and the current change plan, and observes the repository's `AGENTS.md` instructions. Call out missing required behavior as well as unnecessary features or scope changes.
+- Check each change against `docs/STANDARDS.md` and flag any violations.
+- Flag any code behavior or feature that `docs/spec.md` does not describe; update the spec when the product intentionally changes.
 
 ## Important
 

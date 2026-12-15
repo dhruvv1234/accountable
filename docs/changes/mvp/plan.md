@@ -8,7 +8,7 @@
 - `e2e/` and Playwright configuration: app startup, isolated test database, browser setup using installed Google Chrome, and end-to-end workflow tests.
 - Root/backend configuration as needed for local paths, loopback-only binding, development startup, and test isolation.
 - `docs/STATUS.md`: documented run/reset and backup/restore/recovery commands, supported platform details, and current completion status.
-- Do not change `README.md`; it is the course guide. Keep implementation within the MVP scope in `docs/intent.md` and `docs/spec.md`.
+- Do not change `README.md`; it is the course guide. Keep implementation within the product scope in `docs/spec.md`.
 
 ## Order of work
 

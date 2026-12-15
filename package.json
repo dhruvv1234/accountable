@@ -1,7 +1,10 @@
 {
   "name": "accountable",
   "private": true,
-  "workspaces": ["frontend"],
+  "type": "module",
+  "workspaces": [
+    "frontend"
+  ],
   "scripts": {
     "dev": "concurrently -k -n api,web -c blue,green \"npm:dev:api\" \"npm:dev:web\"",
     "dev:api": "uv --cache-dir .uv-cache run --project backend uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 --reload",
@@ -11,13 +14,30 @@
     "restore": "uv --cache-dir .uv-cache run --project backend python -m backend.app.cli restore",
     "key:export": "uv --cache-dir .uv-cache run --project backend python -m backend.app.cli export-key",
     "key:recover": "uv --cache-dir .uv-cache run --project backend python -m backend.app.cli recover-key",
-    "test": "npm run test:unit && npm run test:backend && npm run test:e2e",
+    "test": "npm run test:hooks && npm run test:unit && npm run test:backend && npm run test:e2e",
+    "test:hooks": "node --test .codex/hooks/hooks.test.mjs",
     "test:unit": "npm run test --workspace frontend",
     "test:backend": "uv --cache-dir .uv-cache run --project backend pytest backend/tests",
-    "test:e2e": "node e2e/run.mjs"
+    "test:e2e": "node e2e/run.mjs",
+    "check": "node scripts/check.mjs",
+    "check:quick": "node scripts/check.mjs --quick",
+    "check:gitleaks": "node scripts/run-gitleaks.mjs",
+    "hooks:install": "lefthook install",
+    "check:gitleaks": "node scripts/run-gitleaks.mjs",
+    "hooks:install": "lefthook install",
+    "format": "node scripts/format.mjs"
   },
   "devDependencies": {
+    "@eslint/js": "^9.39.5",
     "@playwright/test": "^1.58.0",
-    "concurrently": "^9.2.1"
+    "@vitest/coverage-v8": "^2.1.9",
+    "concurrently": "^9.2.1",
+    "eslint": "^9.39.5",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "lefthook": "^2.3.3",
+    "prettier": "^3.10.3",
+    "typescript-eslint": "^8.76.0"
   }
 }

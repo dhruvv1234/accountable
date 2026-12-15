@@ -33,6 +33,7 @@ __pycache__/
 *.egg
 .eggs/
 .pytest_cache/
+.pytest-tmp/
 .ruff_cache/
 .mypy_cache/
 .pyright/
@@ -78,4 +79,5 @@ logs/
 *.log
 tmp/
 .uv-cache/
+.tools/
 e2e/.data/

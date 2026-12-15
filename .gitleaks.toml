@@ -1,0 +1,7 @@
+[allowlist]
+description = "Ignore the local .env file, which is excluded by .gitignore."
+paths = [
+  '''(^|[/\\])\.env$''',
+  '''(^|[/\\])\.pytest_cache([/\\]|$)''',
+  '''(^|[/\\])\.pytest-tmp([/\\]|$)''',
+]

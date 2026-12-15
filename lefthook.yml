@@ -1,0 +1,21 @@
+pre-commit:
+  parallel: false
+  commands:
+    prettier:
+      glob: "*.{js,jsx,ts,tsx,json,css,md,yml,yaml,html}"
+      run: npx prettier --write {staged_files}
+      stage_fixed: true
+    ruff-format:
+      glob: "*.py"
+      run: uv --cache-dir .uv-cache run --project backend ruff format {staged_files}
+      stage_fixed: true
+    frontend-lint:
+      run: npm run lint --workspace frontend
+    frontend-types:
+      run: npm exec --workspace frontend -- tsc --noEmit
+    backend-lint:
+      run: uv --cache-dir .uv-cache run --project backend ruff check backend
+    backend-types:
+      run: uv --cache-dir .uv-cache run --project backend ty check backend/app
+    gitleaks:
+      run: npm run check:gitleaks

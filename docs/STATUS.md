@@ -1,5 +1,15 @@
 # Project status
 
+## Documentation
+
+`docs/spec.md` is the current product specification and source of truth. Change-specific intent and implementation plans live under `docs/changes/<branch name>/`; the MVP planning documents are in `docs/changes/mvp/`.
+
+## Quality checks
+
+Run `npm run check` for frontend lint/format and type checks, backend Ruff and ty checks, Gitleaks, unit tests with at least 80% line/statement coverage, and end-to-end tests. Use `npm run check:quick` to omit the end-to-end suite. Run `npm run format` to apply Prettier and Ruff formatting.
+
+Run `npm run hooks:install` to install the Lefthook pre-commit hook. It formats staged files, then checks frontend/backend lint and types plus Gitleaks; it skips tests. Run `npm run test:hooks` to test the Codex hook policies. Codex project hooks are in `.codex/hooks.json`; review and trust them in Codex's hook UI before use. The stop hook runs `npm run check:quick` and blocks only once per turn. The pre-tool hook blocks operations that target `.env`.
+
 ## Implementation
 
 The MVP workflows are implemented: Dashboard, Organizations, Contacts, Deals, Pipeline, record details, activity timelines, and follow-ups. Data persists in an SQLCipher encrypted SQLite database. Stage transitions and their history activities commit together. The app binds both services to loopback, uses bundled brand fonts, and does not need a network connection after installation.
@@ -47,3 +57,7 @@ npm test
 This runs Vitest, pytest, then Playwright Test with installed Google Chrome. The browser runner starts and stops its own loopback servers and uses a unique encrypted database under `e2e/.data`. Backend tests require an explicit isolated database path and refuse the normal user data directory. Unit and browser proofs passed on Windows during implementation. A visual check was made of the dashboard and pipeline screenshots in `test-results/`.
 
 The automated proof covers formatting and calculations, API errors, persistence and deletion rules, stage history, follow-ups, encryption and backup/restore, and a Chrome workflow that creates records, logs an activity, moves a deal, and verifies persistence. A full manual salesperson review of every acceptance criterion and visual inspection of every screen remains to be completed before calling the MVP fully accepted.
+# CI workflow
+
+Added a push workflow at `.github/workflows/ci.yml`. It scans the repository with Gitleaks before setting up Node.js and uv, runs `npm run check`, and uploads the Playwright report when that check fails.
+
