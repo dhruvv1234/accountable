@@ -1,11 +1,11 @@
-import { existsSync } from 'node:fs';
-import { spawnSync } from 'node:child_process';
-import { dirname, join, resolve } from 'node:path';
-import process from 'node:process';
-import { fileURLToPath } from 'node:url';
-import { stopHookOutput } from './stop-policy.mjs';
+import { existsSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { dirname, join, resolve } from "node:path";
+import process from "node:process";
+import { fileURLToPath } from "node:url";
+import { stopHookOutput } from "./stop-policy.mjs";
 
-const fallbackRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
+const fallbackRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const event = await readStdin();
 
 if (event.stop_hook_active) {
@@ -14,11 +14,11 @@ if (event.stop_hook_active) {
 }
 
 const root = findRoot(event.cwd) ?? fallbackRoot;
-const command = process.platform === 'win32' ? 'npm.cmd' : 'npm';
-const result = spawnSync(command, ['run', 'check:quick'], {
+const command = process.platform === "win32" ? "npm.cmd" : "npm";
+const result = spawnSync(command, ["run", "check:quick"], {
   cwd: root,
-  encoding: 'utf8',
-  shell: process.platform === 'win32',
+  encoding: "utf8",
+  shell: process.platform === "win32",
   timeout: 280_000,
 });
 
@@ -33,7 +33,7 @@ function findRoot(start) {
   if (!start) return undefined;
   let current = resolve(start);
   while (true) {
-    if (existsSync(join(current, '.codex', 'hooks.json'))) return current;
+    if (existsSync(join(current, ".codex", "hooks.json"))) return current;
     if (current === dirname(current)) return undefined;
     current = dirname(current);
   }
@@ -41,16 +41,16 @@ function findRoot(start) {
 
 function readStdin() {
   return new Promise((resolveInput, reject) => {
-    let input = '';
-    process.stdin.setEncoding('utf8');
-    process.stdin.on('data', (chunk) => (input += chunk));
-    process.stdin.on('end', () => {
+    let input = "";
+    process.stdin.setEncoding("utf8");
+    process.stdin.on("data", (chunk) => (input += chunk));
+    process.stdin.on("end", () => {
       try {
-        resolveInput(JSON.parse(input || '{}'));
+        resolveInput(JSON.parse(input || "{}"));
       } catch (error) {
         reject(error);
       }
     });
-    process.stdin.on('error', reject);
+    process.stdin.on("error", reject);
   });
 }
