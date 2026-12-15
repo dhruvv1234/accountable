@@ -1,0 +1,23 @@
+{
+  "name": "accountable",
+  "private": true,
+  "workspaces": ["frontend"],
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c blue,green \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "uv --cache-dir .uv-cache run --project backend uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 --reload",
+    "dev:web": "npm run dev --workspace frontend",
+    "seed": "uv --cache-dir .uv-cache run --project backend python -m backend.app.cli seed",
+    "backup": "uv --cache-dir .uv-cache run --project backend python -m backend.app.cli backup",
+    "restore": "uv --cache-dir .uv-cache run --project backend python -m backend.app.cli restore",
+    "key:export": "uv --cache-dir .uv-cache run --project backend python -m backend.app.cli export-key",
+    "key:recover": "uv --cache-dir .uv-cache run --project backend python -m backend.app.cli recover-key",
+    "test": "npm run test:unit && npm run test:backend && npm run test:e2e",
+    "test:unit": "npm run test --workspace frontend",
+    "test:backend": "uv --cache-dir .uv-cache run --project backend pytest backend/tests",
+    "test:e2e": "node e2e/run.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.0",
+    "concurrently": "^9.2.1"
+  }
+}

@@ -9,7 +9,7 @@ Alongside it I added the Playwright MCP server so Claude can open the app and ch
   "mcpServers": {
     "playwright": {
       "type": "stdio",
-      "command": "npx",
+      "command": "npx",   
       "args": ["@playwright/mcp@latest"]
     }
   }

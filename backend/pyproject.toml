@@ -1,0 +1,12 @@
+[project]
+name = "accountable-backend"
+version = "1.0.0"
+requires-python = ">=3.12"
+dependencies = ["fastapi>=0.115,<1", "uvicorn[standard]>=0.32,<1", "sqlalchemy>=2.0,<3", "sqlcipher3>=0.6.2,<1", "keyring>=25,<27", "pydantic>=2.10,<3"]
+
+[dependency-groups]
+dev = ["pytest>=8.3,<9", "httpx>=0.28,<1"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
